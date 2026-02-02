@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="網頁版貪吃蛇遊戲 - 具有高端視覺效果的經典遊戲">
+    <title>🐍 貪吃蛇 - Snake Game</title>
+
+    <!-- 引入 Outfit 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 樣式表 -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- 動態背景發光球體 -->
+    <div class="bg-orb bg-orb-cyan"></div>
+    <div class="bg-orb bg-orb-fuchsia"></div>
+
+    <!-- 主容器 -->
+    <main class="main-container">
+        <!-- 毛玻璃面板 -->
+        <div class="glass-panel">
+
+            <!-- 標題 -->
+            <header class="header">
+                <h1 class="title gradient-text">🐍 貪吃蛇</h1>
+                <p class="subtitle" id="user-status">請先登錄開始遊戲</p>
+            </header>
+
+            <!-- 登錄表單區域 -->
+            <section class="auth-section" id="auth-section">
+                <form class="auth-form" id="login-form">
+                    <div class="input-group">
+                        <input type="text" id="username" class="input-field" placeholder="用戶名" required
+                            autocomplete="username">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" class="input-field" placeholder="密碼" required
+                            autocomplete="current-password">
+                    </div>
+                    <div class="auth-buttons">
+                        <button type="submit" class="btn btn-primary" id="login-btn">登錄</button>
+                        <button type="button" class="btn btn-secondary" id="register-btn">註冊</button>
+                    </div>
+                    <p class="auth-hint">提示：首次使用請先註冊帳號</p>
+                </form>
+            </section>
+
+            <!-- 用戶信息區域（登錄後顯示） -->
+            <section class="user-info-section hidden" id="user-info-section">
+                <div class="user-info">
+                    <span class="user-avatar">👤</span>
+                    <span class="user-name" id="display-username">-</span>
+                    <button class="btn btn-small btn-secondary" id="logout-btn">登出</button>
+                </div>
+            </section>
+
+            <!-- 遊戲區域 -->
+            <section class="game-section" id="game-section">
+                <!-- 遊戲畫布 -->
+                <div class="canvas-wrapper">
+                    <canvas id="game-canvas" width="400" height="400"></canvas>
+                    <div class="game-overlay hidden" id="game-overlay">
+                        <p class="overlay-text" id="overlay-text">按 開始 遊戲</p>
+                    </div>
+                </div>
+
+                <!-- 遊戲控制 -->
+                <div class="game-controls">
+                    <button class="btn btn-primary" id="start-btn" disabled>開始</button>
+                    <button class="btn btn-secondary" id="pause-btn" disabled>暫停</button>
+                    <button class="btn btn-secondary" id="reset-btn" disabled>重置</button>
+                </div>
+
+                <!-- 分數面板 -->
+                <div class="score-panel">
+                    <div class="score-item">
+                        <span class="score-label">當前分數</span>
+                        <span class="score-value" id="current-score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">最高分</span>
+                        <span class="score-value highlight" id="high-score">0</span>
+                    </div>
+                </div>
+
+                <!-- 難度選擇 -->
+                <div class="difficulty-selector">
+                    <label class="difficulty-label">難度：</label>
+                    <select id="difficulty-select" class="select-field" disabled>
+                        <option value="easy">簡單</option>
+                        <option value="medium" selected>中等</option>
+                        <option value="hard">困難</option>
+                    </select>
+                </div>
+
+                <!-- 移動端虛擬方向鍵 -->
+                <div class="mobile-controls" id="mobile-controls">
+                    <div class="dpad">
+                        <button class="dpad-btn dpad-up" id="dpad-up" aria-label="向上">▲</button>
+                        <div class="dpad-middle">
+                            <button class="dpad-btn dpad-left" id="dpad-left" aria-label="向左">◀</button>
+                            <div class="dpad-center"></div>
+                            <button class="dpad-btn dpad-right" id="dpad-right" aria-label="向右">▶</button>
+                        </div>
+                        <button class="dpad-btn dpad-down" id="dpad-down" aria-label="向下">▼</button>
+                    </div>
+                    <p class="mobile-hint">觸屏控制</p>
+                </div>
+            </section>
+
+            <!-- 歷史記錄面板 -->
+            <section class="history-section" id="history-section">
+                <h2 class="section-title">🏆 遊戲記錄</h2>
+                <div class="history-list" id="history-list">
+                    <p class="empty-hint">暫無遊戲記錄</p>
+                </div>
+            </section>
+
+            <!-- 排行榜 -->
+            <section class="leaderboard-section" id="leaderboard-section">
+                <h2 class="section-title">🥇 排行榜</h2>
+                <div class="leaderboard-list" id="leaderboard-list">
+                    <p class="empty-hint">暫無排行數據</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- JavaScript 模塊 -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
